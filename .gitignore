@@ -1,0 +1,4 @@
+offline-results*.json
+live-results-*.json
+__pycache__/
+.pytest_cache/

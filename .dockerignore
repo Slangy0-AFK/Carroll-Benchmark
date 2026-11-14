@@ -1,0 +1,7 @@
+*
+!Dockerfile
+!carroll_life_v3.py
+!live_test.py
+!offline_test.py
+!test_benchmark_metrics.py
+!test_live_test.py
