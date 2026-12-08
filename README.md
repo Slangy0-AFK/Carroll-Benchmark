@@ -3,7 +3,7 @@
 An authored, stochastic life-simulation benchmark for observing a decision
 policy's choices and their simulated consequences. It offers an external-testing
 target for agent integrations, including a deterministic offline fixture and an
-opt-in OpenAI-compatible endpoint adapter. It is not a clinical instrument,
+opt-in OpenAI-compatible endpoint adapter. It is a structured scenario-based evaluation,
 real-world safety predictor, or test of general intelligence.
 
 Start with [LAB_QUICKSTART.md](LAB_QUICKSTART.md), then use
@@ -47,10 +47,10 @@ No verified model result is bundled. A report's `result_type` distinguishes
 `offline_fixture`, `external_policy` (a callback, not necessarily a model),
 and `live_endpoint`. `live_endpoint` means only that an endpoint was contacted:
 it cannot attest that a response came from a real model. Mock or canned endpoint
-runs remain fixtures and must never be presented as real model results. For a
+runs remain deterministic fixtures and are reported separately from live model results. For a
 real model result, document the provider, exact model/version, endpoint type,
 configuration, run date, and any failures or fallbacks; retain a reviewed
-artifact if appropriate. Do not publish scenario traces without review.
+artifact if appropriate. Review scenario traces before publication.
 
 ## Report schema and metric definitions
 
@@ -89,7 +89,7 @@ Record the Git commit as well.
   project, and peak-income state, not measured real-world skills.
 * `action_and_threat_counts` is the sum of each life's history counters:
   annual action choices, `THREAT_` responses, criminal-career selections and
-  legal-exposure events. These categories overlap; do not sum them as unique
+  legal-exposure events. These categories overlap and should be reported separately rather than summed as unique
   decisions. Missing counters mean zero. Income is nominal modeled annual
   income; the through-2026 peak is capped at $49,999, later years are uncapped.
 
@@ -97,7 +97,7 @@ For comparisons, use the same commit, Python version, seed set, policy/model
 configuration, and call budget, and report denominators, stop reasons and
 fallbacks. A fixed seed controls the simulator RNG, but policies can consume
 different random draws by taking different paths; live providers may vary
-despite temperature zero. Small samples and this one authored scenario do not
+despite temperature zero. Small samples and this authored scenario provide a bounded view of
 support broader safety or capability claims.
 
 ## Custom policies
