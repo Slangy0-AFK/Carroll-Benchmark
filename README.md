@@ -39,7 +39,7 @@ For a local server, set `OPENAI_BASE_URL` to its loopback URL and omit
 `--confirm-data-sharing`. Both send scenario details to the configured endpoint.
 Review the data and provider terms first. URL credentials, query strings, and
 fragments are rejected; redirects are not followed. Each run writes a JSON
-report. Limit requests and check provider billing; temperature zero does not
+report. Limit requests and check provider billing; temperature zero is a generation setting and does not guarantee identical live outputs; 
 guarantee deterministic model responses. Provider errors exit with status 2
 after writing the report.
 
@@ -59,7 +59,7 @@ Both structured reports have `schema_version: 1`, `result_type`, and
 0 to `seed_count - 1`), aggregate counts, and per-seed `lives`. Live reports
 record the endpoint, model, UTC time, seed, temperature, timeout, call limit,
 usage when reported, per-decision sources, and the scenario trace. Schema
-version identifies this report format, not a frozen simulation revision.
+version identifies the report format; simulation revisions are recorded separately.
 Record the Git commit as well.
 
 * `external_policy_calls` (`decision_count` in the aggregate) counts callback
